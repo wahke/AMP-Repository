@@ -1,0 +1,15 @@
+[
+    {
+        "DisplayName": "",
+        "Category": "Server",
+        "Description": "Anzeigename des Servers",
+        "Keywords": "",
+        "FieldName": "sv_hostname",
+        "InputType": "text",
+        "IsFlagArgument": false,
+        "ParamFieldName": "sv_hostname",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "RTCW Server - Powered by AMP",
+        "EnumValues": {}
+    }
+]
