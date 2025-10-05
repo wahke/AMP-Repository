@@ -1,0 +1,68 @@
+[
+  {
+    "FieldName": "Server Name",
+    "Description": "Anzeigename des Servers.",
+    "Category": "Server",
+    "InputType": "text",
+    "DefaultValue": "RTCW Server - Powered by AMP",
+    "IncludeInCommandLine": true,
+    "ParamFieldName": "sv_hostname"
+  },
+  {
+    "FieldName": "RCON Password",
+    "Description": "Passwort für Quake-RCON (wird über den Spielport genutzt).",
+    "Category": "Server",
+    "InputType": "password",
+    "DefaultValue": "",
+    "IncludeInCommandLine": true,
+    "ParamFieldName": "rconpassword"
+  },
+  {
+    "FieldName": "Max Players",
+    "Description": "Maximale Spielerzahl (sv_maxclients).",
+    "Category": "Server",
+    "InputType": "number",
+    "DefaultValue": 16,
+    "MinValue": 1,
+    "MaxValue": 64,
+    "IncludeInCommandLine": true,
+    "ParamFieldName": "sv_maxclients"
+  },
+  {
+    "FieldName": "Pure Server",
+    "Description": "Nur erlaubte PK3-Daten zulassen (sv_pure).",
+    "Category": "Server",
+    "InputType": "enum",
+    "EnumValues": { "On": "1", "Off": "0" },
+    "DefaultValue": "1",
+    "IncludeInCommandLine": true,
+    "ParamFieldName": "sv_pure"
+  },
+  {
+    "FieldName": "Bind IP",
+    "Description": "IP-Bindung des Servers (net_ip).",
+    "Category": "Netzwerk",
+    "InputType": "text",
+    "DefaultValue": "0.0.0.0",
+    "IncludeInCommandLine": true,
+    "ParamFieldName": "net_ip"
+  },
+  {
+    "FieldName": "Game Port",
+    "Description": "Spielport (net_port). Muss zu ApplicationPort1 passen.",
+    "Category": "Netzwerk",
+    "InputType": "number",
+    "DefaultValue": 27960,
+    "IncludeInCommandLine": true,
+    "ParamFieldName": "net_port"
+  },
+  {
+    "FieldName": "FS Game (Mod)",
+    "Description": "Optionaler Mod-Ordner, z. B. \"rtcwcoop\". Leer lassen für Vanilla.",
+    "Category": "Gameplay",
+    "InputType": "text",
+    "DefaultValue": "",
+    "IncludeInCommandLine": true,
+    "ParamFieldName": "fs_game"
+  }
+]

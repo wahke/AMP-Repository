@@ -1,0 +1,55 @@
+Meta.DisplayName=Return to Castle Wolfenstein (ioRtCW)
+Meta.Description=Multiplayer Dedicated Server über ioRtCW 1.51c. Benötigt originale Spieldaten (Main/*.pk3).
+Meta.OS=Windows, Linux
+Meta.Author=Kevin
+Meta.URL=https://github.com/iortcw/iortcw
+Meta.DisplayImageSource=steam:9010
+Meta.EndpointURIFormat=
+Meta.ConfigManifest=rtcwconfig.json
+Meta.ConfigRoot=rtcw.kvp
+Meta.MinAMPVersion=2.4.0.0
+
+App.DisplayName=Return to Castle Wolfenstein (ioRtCW)
+App.RootDir=./rtcw/
+App.WorkingDir=.
+; Windows: der MP-Binary läuft im Dedicated-Mode mit +set dedicated 2
+App.ExecutableWin=ioWolfMP.x64.exe
+; Linux: dedizierter Server-Binary (falls im Release enthalten)
+App.ExecutableLinux=iowolfded.x86_64
+
+; Quake/RTCW erwartet +set <cvar> "<wert>"
+App.CommandLineArgs=+set dedicated 2 +set net_ip {{$ApplicationIPBinding}} +set net_port {{$ApplicationPort1}} {{$FormattedArgs}} +map {{$StartMap}}
+App.AppSettings={"StartMap":"mp_beach"}
+App.CommandLineParameterFormat=+set {0} "{1}"
+
+; Sauberes Beenden über OS-Signal
+App.ExitMethod=OS_CLOSE
+App.ExitTimeout=30
+App.HasWriteableConsole=True
+App.HasReadableConsole=True
+
+; Ports / RCON
+App.ApplicationIPBinding=0.0.0.0
+App.ApplicationPort1=27960
+App.ApplicationPort2=0
+App.ApplicationPort3=0
+App.RemoteAdminPort=27960
+App.UseRandomAdminPassword=False
+App.RemoteAdminPassword=changeme
+App.AdminMethod=QuakeRCON
+
+; Updates (ohne Login): ioRtCW + offizieller Patch
+App.UpdateSources=[
+  {"UpdateStageName":"Download ioRtCW (Windows)","UpdateSourcePlatform":"Windows","UpdateSource":"GithubRelease","UpdateSourceArgs":"iortcw/iortcw","UpdateSourceData":"iortcw-1.51c-win-x64.zip","UnzipUpdateSource":true,"OverwriteExistingFiles":true},
+  {"UpdateStageName":"Download ioRtCW (Linux)","UpdateSourcePlatform":"Linux","UpdateSource":"GithubRelease","UpdateSourceArgs":"iortcw/iortcw","UpdateSourceData":"iortcw-1.51c-linux-x86_64.zip","UnzipUpdateSource":true,"OverwriteExistingFiles":true},
+  {"UpdateStageName":"Apply 1.41 patch data","UpdateSourcePlatform":"All","UpdateSource":"GithubRelease","UpdateSourceArgs":"iortcw/iortcw","UpdateSourceData":"patch-data-141.zip","UnzipUpdateSource":true,"OverwriteExistingFiles":true}
+]
+
+; Ready-Erkennung über typische Quake3/RTCW-Zeile beim Socket-Open
+Console.AppReadyRegex=^Opening IP (?:6 )?socket: .+:27960$
+Console.FilterMatchRegex=
+Console.FilterMatchReplacement=
+Console.ThrowawayMessageRegex=
+Console.UserJoinRegex=
+Console.UserLeaveRegex=
+Console.UserChatRegex=
